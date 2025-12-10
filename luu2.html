@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Financial Management Portal</title>
+<link rel="stylesheet" href="luu1.css">
+</head>
+
+<body>
+
+<h1 class="flashing">ITR & SELF FINANCIAL MANAGEMENT BY SUDHEER KUMAR SHARMA</h1>
+
+<marquee>🔥🔥🔥 A HEARTY WELCOME TO ALL THE TEACHERS, MADAMS AND 🔥🔥🔥 ALL THE STUDENTS ON THE FINANCIAL MANAGEMENT PORTAL 🔥🔥🔥 INCLUDING OUR CLASS TEACHER Mrs. REETTIKA MADAM 🔥🔥🔥</marquee>
+
+<!-- TABS -->
+<div class="tabs">
+    <button onclick="openTab('self')">Management of Self</button>
+    <button onclick="openTab('hlv')">Human Life Value</button>
+    <button onclick="openTab('sip')">SIP Calculator</button>
+    <button onclick="openTab('lump')">Lumpsum Calculator</button>
+    <button onclick="openTab('age')">Age Calculator</button>
+    <button onclick="openTab('itr')">ITR New Slab</button>
+    <button onclick="openTab('govt')">Govt Employee Exemptions</button>
+</div>
+
+<!-- MANAGEMENT -->
+<div id="self" class="tabContent" style="display:block;">
+<h2>Management of Self (Age Based Salary Distribution)</h2>
+<div class="box">
+Salary: <input type="number" id="ms_salary" value="75000"> &nbsp;
+Age: <input type="number" id="ms_age"><br><br>
+
+<button class="btn" onclick="calcSelf()">Calculate</button><br><br>
+
+<div id="self_output"></div><br>
+
+<button class="btn" onclick="exportExcel('self_output','ManagementSelf.xls')">Export to Excel</button>
+</div>
+</div>
+
+<!-- HLV -->
+<div id="hlv" class="tabContent">
+<h2>Human Life Value</h2>
+<div class="box">
+Income: <input type="number" id="hlv_income"><br><br>
+Work Years Left: <input type="number" id="hlv_years"><br><br>
+Discount Rate (%): <input type="number" id="hlv_rate"><br><br>
+<button class="btn" onclick="calcHLV()">Calculate</button>
+<div id="hlv_output"></div>
+</div>
+</div>
+
+<!-- SIP -->
+<div id="sip" class="tabContent">
+<h2>SIP Calculator</h2>
+<div class="box">
+Monthly SIP: <input type="number" id="sip_m"><br><br>
+Return (%): <input type="number" id="sip_r"><br><br>
+Years: <input type="number" id="sip_y"><br><br>
+<button class="btn" onclick="calcSIP()">Calculate</button>
+<div id="sip_output"></div>
+</div>
+</div>
+
+<!-- LUMPSUM -->
+<div id="lump" class="tabContent">
+<h2>Lumpsum Calculator</h2>
+<div class="box">
+Investment: <input type="number" id="lump_p"><br><br>
+Return (%): <input type="number" id="lump_r"><br><br>
+Years: <input type="number" id="lump_y"><br><br>
+<button class="btn" onclick="calcLump()">Calculate</button>
+<div id="lump_output"></div>
+</div>
+</div>
+
+<!-- AGE -->
+<div id="age" class="tabContent">
+<h2>Age Calculator</h2>
+<div class="box">
+DOB: <input type="date" id="dob"><br><br>
+<button class="btn" onclick="calcAge()">Calculate</button>
+<div id="age_output"></div>
+</div>
+</div>
+
+<!-- ITR -->
+<div id="itr" class="tabContent">
+<h2>Income Tax Calculator (New Regime)</h2>
+
+<label style="font-size: 22px;">Enter Annual Income (₹):</label>
+<input style="padding:10px;" type="number" id="tax_income" placeholder="e.g., 1200000">
+
+<button style="padding:10px;" class="btn" onclick="calculateTax()">Calculate Tax</button>
+
+<div id="tax_output"></div>
+
+<h3>New Regime Slabs</h3>
+<table>
+<tr><th>Income Range (₹)</th><th>Tax Rate</th></tr>
+<tr><td>0 – 4,00,000</td><td>0%</td></tr>
+<tr><td>4,00,001 – 8,00,000</td><td>5%</td></tr>
+<tr><td>8,00,001 – 12,00,000</td><td>10%</td></tr>
+<tr><td>12,00,001 – 16,00,000</td><td>15%</td></tr>
+<tr><td>16,00,001 – 20,00,000</td><td>20%</td></tr>
+<tr><td>20,00,001 – 24,00,000</td><td>25%</td></tr>
+<tr><td>24,00,001+</td><td>30%</td></tr>
+</table>
+</div>
+
+<!-- GOVT EMPLOYEE EXEMPTIONS -->
+<div id="govt" class="tabContent">
+<h2>Income Tax Exemptions — Central Government Employee</h2>
+
+<div class="box">
+
+<h3>1. Transport Allowance (Sec 10(14))</h3>
+<ul>
+<li>₹3,600/month + DA (for disabled employees)</li>
+<li>Other employees: transport allowance taxable</li>
+<li>Transfer Grant</li>
+<li>Siachen/RLA/CFAA/CI Area/HAUCA</li>
+</ul>
+
+<h3>2. Children Education Allowance — Sec 10(14)</h3>
+<ul>
+<li>₹100 per month per child</li>
+<li>Max 2 children → ₹200/month</li>
+</ul>
+
+<h3>3. Hostel Expenditure Allowance — Sec 10(14)</h3>
+<ul>
+<li>₹300 per month per child</li>
+<li>Max 2 children → ₹600/month</li>
+</ul>
+
+<h3>4. Leave Travel Concession — Sec 10(5)</h3>
+<ul>
+<li>Exempt for travel within India</li>
+<li>2 trips in a 4-year block</li>
+</ul>
+
+<h3>5. Gratuity — Sec 10(10)</h3>
+<ul>
+<li>Central Government employees → Fully Exempt</li>
+</ul>
+
+<h3>6. Commuted Pension — Sec 10(10A)</h3>
+<ul>
+<li>Fully exempt for Government employees</li>
+</ul>
+
+<h3>7. Leave Encashment — Sec 10(10AA)</h3>
+<ul>
+<li>Fully exempt for Govt employees</li>
+</ul>
+
+<h3>8. Uniform Allowance — Sec 10(14)</h3>
+<ul>
+<li>Exempt to the extent actually spent</li>
+</ul>
+
+<h3>9. Daily Allowance — Sec 10(14)</h3>
+<ul>
+<li>Fully exempt when on duty/travel</li>
+</ul>
+
+<h3>10. HRA Exemption — Sec 10(13A)</h3>
+<ul>
+<li>Exempt as per Rule 2A</li>
+</ul>
+
+<h3>11. Section 80CCD (2):</h3>
+<ul>
+<li>Exempt as per Employer's contribution to the National Pension Scheme is exempt — up to 14% of basic pay.</li>
+</ul>
+
+<h3>12. Section 80JJAA:</h3>
+<ul>
+<li>Up to 30% of additional employee cost is deductible.</li>
+</ul>
+
+<h3>13. Section 80CCH:</h3>
+<ul>
+<li>Contributions made to the Agniveer Corpus Fund can be claimed as a deduction. </li>
+</ul>
+
+<h3>14. Donation exemption for govt employees:</h3>
+<ul>
+<li>Government employees in India can claim donation exemptions under the old tax regime, which allows them to reduce their taxable income through charitable contributions. However, the new tax regime does not provide deductions on donations, meaning that while donations still make a difference, they won't contribute to tax savings if the new tax regime is opted for. </li>
+</ul>
+
+<h3>15. Government employees are not allowed to claim deductions for the following types of donations:</h3>
+<ul>
+<li>Cash donations exceeding Rs. 2,000: Cash donations above Rs. 2,000 are not eligible for deduction under Section 80G.</li> 
+<li>In-kind contributions: Donations in the form of food, clothes, medicines, etc., are not eligible for deduction under Section 80G.</li> 
+<li>Donations to political parties: Contributions or donations to political parties or electoral trusts are not eligible for tax deductions under Section 80GGC.</li>
+<li>These restrictions ensure that only genuine and substantial contributions are eligible for tax deductions, promoting transparency and accountability in charitable giving.</li>
+</ul>
+
+
+</div>
+</div>
+
+
+<script src="luu3.js"></script>
+</body>
+</html>
